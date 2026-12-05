@@ -2,31 +2,61 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1b2b" media="(prefers-color-scheme: dark)">
 <title>公开项目 · wtsswt</title>
 <meta name="description" content="wtsswt 的公开项目索引。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f8f86'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Ew%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4402c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Ew%3C/text%3E%3C/svg%3E">
 <style>
+  /* ---------- tokens ---------- */
   :root{
-    --paper:#f7f7f5;
-    --card:#ffffff;
-    --ink:#14171a;
-    --ink-2:#4a4f55;
-    --faint:#6a6a64;
-    --line:#e4e4de;
-    --line-strong:#cfcfc7;
-    --accent:#0f8f86;
-    --accent-ink:#0a6b64;
+    --paper:#f3f0e8;
+    --surface:#fffdf7;
+    --ink:#15171a;
+    --ink-2:#45494e;
+    --faint:#7b786f;
+    --line:#dcd7ca;
+    --line-2:#b7b0a0;
+    --accent:#d4402c;
+    --accent-ink:#a82e1d;
+    --on-accent:#ffffff;
+    --grid:rgba(21,23,26,.055);
+    --grid-2:rgba(21,23,26,.085);
+
     --sans:"Inter",system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
     --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --r:10px;
   }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --paper:#0e1b2b;
+      --surface:#122336;
+      --ink:#e8eef6;
+      --ink-2:#a9bdd1;
+      --faint:#7d95ad;
+      --line:#1f3550;
+      --line-2:#36546f;
+      --accent:#ff7a52;
+      --accent-ink:#ff9674;
+      --on-accent:#1a0d08;
+      --grid:rgba(232,238,246,.05);
+      --grid-2:rgba(232,238,246,.09);
+    }
+  }
+
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
-    background:var(--paper);
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+      linear-gradient(var(--grid-2) 1px,transparent 1px),
+      linear-gradient(90deg,var(--grid-2) 1px,transparent 1px);
+    background-size:28px 28px,28px 28px,140px 140px,140px 140px;
+    background-position:-1px -1px;
     color:var(--ink);
     font-family:var(--sans);
     font-size:clamp(14.5px,.28vw + 13.9px,16px);
@@ -36,77 +66,118 @@
   }
   a{color:inherit}
   .wrap{
-    max-width:1120px;
+    max-width:1200px;
     margin:0 auto;
     padding:0 clamp(16px,4vw,40px) clamp(40px,6vw,72px);
   }
 
-  /* ---------- masthead ---------- */
-  .masthead{padding:clamp(30px,5.4vw,64px) 0 clamp(22px,3vw,34px)}
-  .meta{
+  /* ---------- masthead：图纸标题栏 ---------- */
+  .sheet{padding-top:clamp(22px,4.6vw,52px)}
+  .sheet-top{
     display:flex;align-items:center;gap:12px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    margin-bottom:clamp(14px,2.2vw,24px);
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;
     text-transform:uppercase;color:var(--faint);
-    margin-bottom:clamp(20px,3.4vw,36px);
   }
-  .meta .bar{flex:1;height:1px;background:var(--line-strong)}
-  .head-row{
-    display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;
-    gap:clamp(16px,2.4vw,26px) 32px;
-  }
-  .gh-link{
-    display:inline-flex;align-items:center;gap:7px;
-    min-height:44px;padding:0 18px;
+  .sheet-top .rule{flex:1;height:1px;background:var(--line-2)}
+
+  .titleblock{
+    display:grid;grid-template-columns:1fr;
     border:1px solid var(--ink);
-    border-radius:7px;
-    color:var(--ink);
-    font-size:13.5px;line-height:1;text-decoration:none;white-space:nowrap;
-    flex-shrink:0;
-    transition:background .18s ease,color .18s ease;
+    background:var(--surface);
   }
-  .gh-link:hover{background:var(--ink);color:#fff}
-  .gh-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .gh-link .arw{font-size:12px;opacity:.7}
-  h1{
+  .tb-main{padding:clamp(22px,3.2vw,38px) clamp(18px,2.8vw,34px)}
+  .tb-main h1{
     margin:0;
-    font-size:clamp(2.05rem,5vw + .55rem,3.5rem);
-    line-height:1.06;
-    letter-spacing:-.022em;
-    font-weight:650;
+    font-size:clamp(2.1rem,5.2vw + .5rem,3.7rem);
+    line-height:1.04;
+    letter-spacing:-.03em;
+    font-weight:700;
     text-wrap:balance;
   }
-  h1 .en{
-    display:block;
-    margin-top:clamp(10px,1.4vw,14px);
+  .tb-main .en{
+    margin:clamp(10px,1.4vw,15px) 0 0;
     font-family:var(--mono);
     font-size:clamp(11px,1.05vw,12.5px);
-    font-weight:500;
-    letter-spacing:.26em;
+    letter-spacing:.28em;
+    text-transform:uppercase;
     color:var(--faint);
   }
-  /* ---------- filters ---------- */
-  .filters{
-    display:flex;flex-wrap:wrap;gap:8px;
-    padding:clamp(14px,2vw,20px) 0 clamp(16px,2.2vw,24px);
-    border-top:1px solid var(--line);
+  .tb-side{
+    display:flex;flex-direction:column;
+    border-top:1px solid var(--ink);
+  }
+  .tb-cell{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:11px clamp(18px,2.8vw,34px);
     border-bottom:1px solid var(--line);
   }
+  .tb-cell dt{
+    margin:0;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+    color:var(--faint);
+  }
+  .tb-cell dd{
+    margin:0;
+    font-family:var(--mono);font-size:15px;font-weight:600;
+  }
+  .gh-link{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    min-height:52px;
+    padding:0 clamp(18px,2.8vw,34px);
+    background:var(--ink);color:var(--paper);
+    font-size:14px;font-weight:600;letter-spacing:.01em;
+    text-decoration:none;
+    transition:background .18s ease,color .18s ease;
+  }
+  .gh-link:hover{background:var(--accent);color:var(--on-accent)}
+  .gh-link .arw{font-family:var(--mono);font-size:13px}
+  .gh-link:focus-visible{outline:2px solid var(--accent);outline-offset:-4px}
+  @media (min-width:820px){
+    .titleblock{grid-template-columns:1fr minmax(240px,300px)}
+    .tb-side{border-top:0;border-left:1px solid var(--ink)}
+  }
+
+  /* ---------- toolbar：筛选 + 计数 ---------- */
+  .toolbar{
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;
+    margin-top:clamp(18px,2.6vw,28px);
+    padding:clamp(12px,1.6vw,16px) 0;
+    border-top:1px solid var(--line-2);
+    border-bottom:1px solid var(--line-2);
+  }
+  .filters{
+    display:flex;gap:8px;
+    flex:1 1 320px;min-width:0;
+    overflow-x:auto;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+    padding:2px;
+    margin:-2px;
+  }
+  .filters::-webkit-scrollbar{display:none}
   .chip{
-    display:inline-flex;align-items:center;gap:7px;
+    flex:0 0 auto;
+    display:inline-flex;align-items:center;gap:8px;
     min-height:44px;padding:0 15px;
-    border:1px solid var(--line-strong);
-    border-radius:999px;
-    background:var(--card);
+    border:1px solid var(--line-2);
+    border-radius:0;
+    background:transparent;
     color:var(--ink-2);
     font-family:inherit;font-size:13.5px;line-height:1;
     cursor:pointer;
     transition:background .18s ease,border-color .18s ease,color .18s ease;
   }
-  .chip .n{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em}
-  .chip:hover{border-color:var(--ink-2);color:var(--ink)}
+  .chip .n{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .chip:hover{border-color:var(--ink);color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-  .chip[aria-pressed="true"] .n{color:rgba(255,255,255,.62)}
+  .chip[aria-pressed="true"] .n{color:var(--paper);opacity:.7}
   .chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .count{
+    margin:0;
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    color:var(--faint);white-space:nowrap;
+  }
 
   /* ---------- grid ---------- */
   .grid{
@@ -114,35 +185,54 @@
     grid-template-columns:1fr;
     padding-top:clamp(20px,2.8vw,30px);
   }
-  @media (min-width:768px){ .grid{grid-template-columns:repeat(2,1fr)} }
+  @media (min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
   @media (min-width:1024px){ .grid{grid-template-columns:repeat(3,1fr)} }
 
   .card{
+    position:relative;
     display:flex;flex-direction:column;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--r);
+    background:var(--surface);
+    border:1px solid var(--line-2);
     padding:clamp(18px,2vw,24px);
-    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
   }
   .card[hidden]{display:none}
+  .card::before{
+    content:"";
+    position:absolute;left:-1px;right:-1px;top:-1px;height:3px;
+    background:var(--accent);
+    transform:scaleX(0);transform-origin:left center;
+    transition:transform .22s ease;
+  }
   .card:hover{
-    border-color:rgba(15,143,134,.42);
-    box-shadow:0 6px 22px -14px rgba(20,23,26,.35);
-    transform:translateY(-2px);
+    border-color:var(--ink);
+    transform:translate(-3px,-3px);
+    box-shadow:6px 6px 0 var(--accent);
+  }
+  .card:hover::before{transform:scaleX(1)}
+  .card:focus-within{border-color:var(--ink)}
+
+  .card-top{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:14px;
+  }
+  .no{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+    color:var(--faint);
   }
   .cat{
-    margin:0 0 7px;
-    font-size:11px;
-    letter-spacing:.14em;
+    margin:0;
+    padding:3px 8px;
+    border:1px solid var(--accent-ink);
     color:var(--accent-ink);
+    font-size:11px;line-height:1.4;letter-spacing:.12em;
   }
   .card h2{
     margin:0;
     font-size:clamp(17px,.55vw + 15.6px,19.5px);
     line-height:1.35;
-    letter-spacing:-.01em;
-    font-weight:640;
+    letter-spacing:-.012em;
+    font-weight:700;
     text-wrap:balance;
   }
   .card .en{
@@ -163,30 +253,38 @@
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     min-height:44px;padding:0 16px;
-    border-radius:7px;
-    border:1px solid transparent;
+    border:1px solid var(--ink);
+    border-radius:0;
+    background:transparent;
     font-size:13.5px;line-height:1;
     text-decoration:none;
     transition:background .18s ease,border-color .18s ease,color .18s ease;
   }
-  .btn.primary{background:var(--ink);color:#fff}
-  .btn.primary:hover{background:#000}
-  .btn.ghost{background:transparent;border-color:var(--line-strong);color:var(--ink-2)}
-  .btn.ghost:hover{border-color:var(--ink-2);color:var(--ink)}
+  .btn.primary{background:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .btn.ghost{border-color:var(--line-2);color:var(--ink-2)}
+  .btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
   .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-  .btn .arw{font-size:12px;opacity:.72}
+  .btn .arw{font-family:var(--mono);font-size:12px}
+  @media (max-width:479px){
+    .links{gap:8px}
+    .links .btn{flex:1 1 auto}
+  }
 
   /* ---------- footer ---------- */
   .foot{
-    margin-top:clamp(20px,2.8vw,28px);
+    margin-top:clamp(26px,3.4vw,38px);
     padding-bottom:env(safe-area-inset-bottom);
   }
   .sign{
     margin:0;
+    font-family:var(--mono);
     font-size:11px;
     line-height:1.6;
+    letter-spacing:.08em;
     color:var(--faint);
   }
+
   @media (prefers-reduced-motion:reduce){
     *{transition:none!important}
     .card:hover{transform:none}
@@ -205,27 +303,37 @@ var _hmt = _hmt || [];
 <body>
 <main class="wrap">
 
-  <header class="masthead">
-    <div class="meta"><span>Index</span><span class="bar"></span><span>2026</span></div>
-    <div class="head-row">
-      <h1>公开项目<span class="en">Public Projects</span></h1>
-      <a class="gh-link" href="https://github.com/wtsswt?tab=repositories">GitHub 仓库<span class="arw">↗</span></a>
+  <header class="sheet">
+    <div class="sheet-top"><span>Index</span><span class="rule"></span><span>2026</span></div>
+    <div class="titleblock">
+      <div class="tb-main">
+        <h1>公开项目</h1>
+        <p class="en">Public Projects</p>
+      </div>
+      <div class="tb-side">
+        <dl class="tb-cell"><dt>收录项目</dt><dd id="total">13</dd></dl>
+        <dl class="tb-cell"><dt>类别</dt><dd id="cats">5</dd></dl>
+        <a class="gh-link" href="https://github.com/wtsswt?tab=repositories">GitHub 仓库<span class="arw">↗</span></a>
+      </div>
     </div>
   </header>
 
-  <nav class="filters" aria-label="按类别筛选">
-    <button class="chip" type="button" data-filter="all" aria-pressed="true">全部<span class="n">13</span></button>
-    <button class="chip" type="button" data-filter="math" aria-pressed="false">数学<span class="n">2</span></button>
-    <button class="chip" type="button" data-filter="graph" aria-pressed="false">图形<span class="n">2</span></button>
-    <button class="chip" type="button" data-filter="sim" aria-pressed="false">仿真<span class="n">2</span></button>
-    <button class="chip" type="button" data-filter="tools" aria-pressed="false">工具<span class="n">6</span></button>
-    <button class="chip" type="button" data-filter="game" aria-pressed="false">游戏<span class="n">1</span></button>
-  </nav>
+  <div class="toolbar">
+    <nav class="filters" aria-label="按类别筛选">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部<span class="n">13</span></button>
+      <button class="chip" type="button" data-filter="math" aria-pressed="false">数学<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="graph" aria-pressed="false">图形<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="sim" aria-pressed="false">仿真<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="tools" aria-pressed="false">工具<span class="n">6</span></button>
+      <button class="chip" type="button" data-filter="game" aria-pressed="false">游戏<span class="n">1</span></button>
+    </nav>
+    <p class="count" id="count">13 / 13</p>
+  </div>
 
   <section class="grid" id="grid" aria-live="polite">
 
     <article class="card" data-cat="math">
-      <p class="cat">数学</p>
+      <div class="card-top"><span class="no">01</span><p class="cat">数学</p></div>
       <h2>泰勒逼近</h2>
       <p class="en">Taylor Lab</p>
       <p class="desc">六个基本展开、任意展开点与 0—80 阶，误差面板与收敛半径同步标出。</p>
@@ -236,7 +344,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="math">
-      <p class="cat">数学</p>
+      <div class="card-top"><span class="no">02</span><p class="cat">数学</p></div>
       <h2>高等数学必背手册</h2>
       <p class="en">Calculus Cheatsheet</p>
       <p class="desc">六章 47 张卡片、347 条公式，可搜索、可自测、可按 A4 双栏打印。</p>
@@ -247,7 +355,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="graph">
-      <p class="cat">图形</p>
+      <div class="card-top"><span class="no">03</span><p class="cat">图形</p></div>
       <h2>元球液体</h2>
       <p class="en">Metaball Liquid</p>
       <p class="desc">可拖动的 WebGL 元球液体：浓度场叠加，再用一条阈值线切出边缘。</p>
@@ -258,7 +366,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="graph">
-      <p class="cat">图形</p>
+      <div class="card-top"><span class="no">04</span><p class="cat">图形</p></div>
       <h2>截面实验室</h2>
       <p class="en">Section Lab</p>
       <p class="desc">用平面切立体，实时给出截面真形与截交线类型，可导出三视图。</p>
@@ -269,7 +377,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="sim">
-      <p class="cat">仿真</p>
+      <div class="card-top"><span class="no">05</span><p class="cat">仿真</p></div>
       <h2>Verlet 沙盒</h2>
       <p class="en">Verlet Sandbox</p>
       <p class="desc">位置级约束求解的粒子沙盒：四种模式、五种鼠标工具。</p>
@@ -280,7 +388,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="sim">
-      <p class="cat">仿真</p>
+      <div class="card-top"><span class="no">06</span><p class="cat">仿真</p></div>
       <h2>物理实验场</h2>
       <p class="en">Physics Playground</p>
       <p class="desc">12 个可交互物理场景：沙盒、弹弓、牛顿摆、软绳、多米诺与慢动作。</p>
@@ -291,7 +399,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">07</span><p class="cat">工具</p></div>
       <h2>CAU 生存指南</h2>
       <p class="en">CAU Survival Guide</p>
       <p class="desc">常用入口、23 个学院与通知栏目、校历、选课、就医与开放时间。</p>
@@ -302,7 +410,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">08</span><p class="cat">工具</p></div>
       <h2>农大便捷查询</h2>
       <p class="en">CAU Quick Lookup</p>
       <p class="desc">拖一条 0–24 时滑轨挑时间，直接看两校区哪儿开着、几点开；食堂、浴室、教室、班车与官方平面图。</p>
@@ -313,7 +421,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">09</span><p class="cat">工具</p></div>
       <h2>体测成绩计算器</h2>
       <p class="en">PE Score Calculator</p>
       <p class="desc">国家体质标准与北京中考两套评分表，录入单项成绩即得总分与等级。</p>
@@ -324,7 +432,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">10</span><p class="cat">工具</p></div>
       <h2>身体运动功能课程成绩计算器</h2>
       <p class="en">CAU PE Course Calculator</p>
       <p class="desc">仅限中国农大《身体运动功能》课（2026—2027 秋），五部分算分与不及格红线提示。</p>
@@ -335,7 +443,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">11</span><p class="cat">工具</p></div>
       <h2>座位轮换脚本</h2>
       <p class="en">Seats Rotation 50 / 51</p>
       <p class="desc">两套教室布局的 Excel 座位轮换脚本，一次生成 100 轮。</p>
@@ -345,7 +453,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <p class="cat">工具</p>
+      <div class="card-top"><span class="no">12</span><p class="cat">工具</p></div>
       <h2>极简时钟</h2>
       <p class="en">Minimal Clock</p>
       <p class="desc">只显示小时与分钟的大字时钟，打开即用，无按钮无干扰。</p>
@@ -356,7 +464,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="game">
-      <p class="cat">游戏</p>
+      <div class="card-top"><span class="no">13</span><p class="cat">游戏</p></div>
       <h2>螺旋坠落</h2>
       <p class="en">Helix Drop</p>
       <p class="desc">球自己一直弹，转塔把缺口送到它脚下，穿过的盘应声碎裂。</p>
@@ -378,18 +486,44 @@ var _hmt = _hmt || [];
 (function () {
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var out = document.getElementById('count');
+
+  // 数量由卡片自动统计，新增项目无需手动改筛选按钮
+  var tally = { all: cards.length };
+  cards.forEach(function (card) {
+    var k = card.dataset.cat;
+    tally[k] = (tally[k] || 0) + 1;
+  });
+  chips.forEach(function (chip) {
+    var n = chip.querySelector('.n');
+    var v = tally[chip.dataset.filter];
+    if (n && typeof v === 'number') n.textContent = v;
+  });
+  var totalEl = document.getElementById('total');
+  if (totalEl) totalEl.textContent = cards.length;
+  var catsEl = document.getElementById('cats');
+  if (catsEl) catsEl.textContent = Object.keys(tally).length - 1;
+
+  function apply(f) {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var on = f === 'all' || card.dataset.cat === f;
+      card.hidden = !on;
+      if (on) shown++;
+    });
+    if (out) out.textContent = shown + ' / ' + cards.length;
+  }
+
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      var f = chip.dataset.filter;
       chips.forEach(function (c) {
-        var on = c === chip;
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
       });
-      cards.forEach(function (card) {
-        card.hidden = !(f === 'all' || card.dataset.cat === f);
-      });
+      apply(chip.dataset.filter);
     });
   });
+
+  apply('all');
 })();
 </script>
 </body>

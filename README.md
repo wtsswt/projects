@@ -24,7 +24,24 @@
 
 ## 维护
 
-新增项目时，在 `index.html` 的 `.grid` 里追加一个 `<article class="card">`，同步更新筛选按钮上的数量与上表。
+新增项目时，在 `index.html` 的 `.grid` 里追加一个 `<article class="card">`，并同步更新上表。
+
+卡片结构：
+
+```html
+<article class="card" data-cat="tools">
+  <div class="card-top"><span class="no">14</span><p class="cat">工具</p></div>
+  <h2>项目名</h2>
+  <p class="en">Project Name</p>
+  <p class="desc">一句话简介。</p>
+  <div class="links">
+    <a class="btn primary" href="https://wtsswt.github.io/xxx/">打开页面<span class="arw">↗</span></a>
+    <a class="btn ghost" href="https://github.com/wtsswt/xxx" aria-label="项目名 源代码">源码</a>
+  </div>
+</article>
+```
+
+筛选按钮上的数量、标题栏的收录数与类别数、右上角计数均由脚本按卡片自动统计，无需手动改。新增类别时补一个 `<button class="chip" data-filter="xxx">` 即可。
 
 ## 本地预览
 
