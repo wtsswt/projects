@@ -15,7 +15,7 @@
 | [verlet-sandbox](https://github.com/wtsswt/verlet-sandbox) | 仿真 | [打开](https://wtsswt.github.io/verlet-sandbox/) |
 | [physics-playground](https://github.com/wtsswt/physics-playground) | 仿真 | [打开](https://wtsswt.github.io/physics-playground/) |
 | [cau-guide](https://github.com/wtsswt/cau-guide) | 工具 | [打开](https://wtsswt.github.io/cau-guide/) |
-| [cau-quick-lookup](https://github.com/wtsswt/cau-quick-lookup) | 工具 | [打开](https://wtsswt.github.io/cau-quick-lookup/) |
+| [cau-logistics-lookup](https://github.com/wtsswt/cau-logistics-lookup) | 工具 | [打开](https://wtsswt.github.io/cau-logistics-lookup/) |
 | [pe-score-calculator](https://github.com/wtsswt/pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/pe-score-calculator/) |
 | [cau-freshman-pe-score-calculator](https://github.com/wtsswt/cau-freshman-pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/cau-freshman-pe-score-calculator/) |
 | [seats-rotation-50-51](https://github.com/wtsswt/seats-rotation-50-51) | 工具 | —（Python 脚本） |
