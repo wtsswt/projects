@@ -1,30 +1,45 @@
 # 公开项目索引
 
-列出全部公开项目，按数学 / 图形 / 仿真 / 工具 / 游戏分类筛选。
+列出全部公开项目。索引页按 **工具 → 数学 → 图形 → 仿真 → 游戏** 排序，工具类置顶。
 
 在线：<https://wtsswt.github.io/projects/>
+视觉规范：[图纸风格视觉规范.md](图纸风格视觉规范.md)
+
+## 分类原则
+
+| 类别 | `data-cat` | 收录标准 |
+| --- | --- | --- |
+| 工具 | `tools` | 解决具体事务的页面或脚本：校园信息、成绩测算、日常小件 |
+| 数学 | `math` | 公式、逼近、题库类学习页面 |
+| 图形 | `graphics` | 以渲染 / 几何可视化为核心的页面 |
+| 仿真 | `sim` | 有物理模型驱动的可交互场景 |
+| 游戏 | `game` | 有输赢或得分机制 |
 
 ## 收录
 
-| 项目 | 类别 | 在线页面 |
-| --- | --- | --- |
-| [taylor-lab](https://github.com/wtsswt/taylor-lab) | 数学 | [打开](https://wtsswt.github.io/taylor-lab/) |
-| [calculus-cheatsheet](https://github.com/wtsswt/calculus-cheatsheet) | 数学 | [打开](https://wtsswt.github.io/calculus-cheatsheet/) |
-| [metaball-liquid](https://github.com/wtsswt/metaball-liquid) | 图形 | [打开](https://wtsswt.github.io/metaball-liquid/) |
-| [section-lab](https://github.com/wtsswt/section-lab) | 图形 | [打开](https://wtsswt.github.io/section-lab/) |
-| [verlet-sandbox](https://github.com/wtsswt/verlet-sandbox) | 仿真 | [打开](https://wtsswt.github.io/verlet-sandbox/) |
-| [physics-playground](https://github.com/wtsswt/physics-playground) | 仿真 | [打开](https://wtsswt.github.io/physics-playground/) |
-| [cau-guide](https://github.com/wtsswt/cau-guide) | 工具 | [打开](https://wtsswt.github.io/cau-guide/) |
-| [cau-logistics-lookup](https://github.com/wtsswt/cau-logistics-lookup) | 工具 | [打开](https://wtsswt.github.io/cau-logistics-lookup/) |
-| [pe-score-calculator](https://github.com/wtsswt/pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/pe-score-calculator/) |
-| [cau-freshman-pe-score-calculator](https://github.com/wtsswt/cau-freshman-pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/cau-freshman-pe-score-calculator/) |
-| [seats-rotation-50-51](https://github.com/wtsswt/seats-rotation-50-51) | 工具 | —（Python 脚本） |
-| [minimal-clock](https://github.com/wtsswt/minimal-clock) | 工具 | [打开](https://wtsswt.github.io/minimal-clock/) |
-| [helix-jump](https://github.com/wtsswt/helix-jump) | 游戏 | [打开](https://wtsswt.github.io/helix-jump/) |
+| # | 项目 | 类别 | 在线页面 |
+| --- | --- | --- | --- |
+| 01 | [cau-guide](https://github.com/wtsswt/cau-guide) | 工具 | [打开](https://wtsswt.github.io/cau-guide/) |
+| 02 | [cau-logistics-lookup](https://github.com/wtsswt/cau-logistics-lookup) | 工具 | [打开](https://wtsswt.github.io/cau-logistics-lookup/) |
+| 03 | [pe-score-calculator](https://github.com/wtsswt/pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/pe-score-calculator/) |
+| 04 | [cau-freshman-pe-score-calculator](https://github.com/wtsswt/cau-freshman-pe-score-calculator) | 工具 | [打开](https://wtsswt.github.io/cau-freshman-pe-score-calculator/) |
+| 05 | [seats-rotation-50-51](https://github.com/wtsswt/seats-rotation-50-51) | 工具 | —（Python 脚本） |
+| 06 | [minimal-clock](https://github.com/wtsswt/minimal-clock) | 工具 | [打开](https://wtsswt.github.io/minimal-clock/) |
+| 07 | [taylor-lab](https://github.com/wtsswt/taylor-lab) | 数学 | [打开](https://wtsswt.github.io/taylor-lab/) |
+| 08 | [calculus-cheatsheet](https://github.com/wtsswt/calculus-cheatsheet) | 数学 | [打开](https://wtsswt.github.io/calculus-cheatsheet/) |
+| 09 | [metaball-liquid](https://github.com/wtsswt/metaball-liquid) | 图形 | [打开](https://wtsswt.github.io/metaball-liquid/) |
+| 10 | [section-lab](https://github.com/wtsswt/section-lab) | 图形 | [打开](https://wtsswt.github.io/section-lab/) |
+| 11 | [verlet-sandbox](https://github.com/wtsswt/verlet-sandbox) | 仿真 | [打开](https://wtsswt.github.io/verlet-sandbox/) |
+| 12 | [physics-playground](https://github.com/wtsswt/physics-playground) | 仿真 | [打开](https://wtsswt.github.io/physics-playground/) |
+| 13 | [helix-jump](https://github.com/wtsswt/helix-jump) | 游戏 | [打开](https://wtsswt.github.io/helix-jump/) |
 
 ## 维护
 
-新增项目时，在 `index.html` 的 `.grid` 里追加一个 `<article class="card">`，并同步更新上表。
+新增项目时，在 `index.html` 的 `.grid` 里按类别插入一个 `<article class="card">`，并同步更新上表。
+
+- **编号**：全站连续编号（01—13），筛选后留空号是正常的。
+- **插入位置**：同类相邻，跨类按上表顺序，工具类永远在最前。
+- **`data-cat`**：必须与筛选按钮的 `data-filter` 一致，否则计数与筛选都会漏掉。
 
 卡片结构：
 

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f3f0e8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1b2b" media="(prefers-color-scheme: dark)">
 <title>公开项目 · wtsswt</title>
-<meta name="description" content="wtsswt 的公开项目索引。">
+<meta name="description" content="wtsswt 的公开项目索引：先工具，后数学、图形、仿真与游戏。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4402c'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3Ew%3C/text%3E%3C/svg%3E">
 <style>
   /* ---------- tokens ---------- */
@@ -108,8 +108,11 @@
     border-top:1px solid var(--ink);
   }
   .tb-cell{
-    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
-    padding:11px clamp(18px,2.8vw,34px);
+    flex:1 1 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin:0;
+    min-height:52px;
+    padding:0 clamp(18px,2.8vw,34px);
     border-bottom:1px solid var(--line);
   }
   .tb-cell dt{
@@ -123,6 +126,7 @@
   }
   .gh-link{
     display:flex;align-items:center;justify-content:space-between;gap:12px;
+    flex:0 0 auto;
     min-height:52px;
     padding:0 clamp(18px,2.8vw,34px);
     background:var(--ink);color:var(--paper);
@@ -161,7 +165,6 @@
     display:inline-flex;align-items:center;gap:8px;
     min-height:44px;padding:0 15px;
     border:1px solid var(--line-2);
-    border-radius:0;
     background:transparent;
     color:var(--ink-2);
     font-family:inherit;font-size:13.5px;line-height:1;
@@ -254,7 +257,6 @@
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     min-height:44px;padding:0 16px;
     border:1px solid var(--ink);
-    border-radius:0;
     background:transparent;
     font-size:13.5px;line-height:1;
     text-decoration:none;
@@ -321,10 +323,10 @@ var _hmt = _hmt || [];
   <div class="toolbar">
     <nav class="filters" aria-label="按类别筛选">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">全部<span class="n">13</span></button>
-      <button class="chip" type="button" data-filter="math" aria-pressed="false">数学<span class="n">2</span></button>
-      <button class="chip" type="button" data-filter="graph" aria-pressed="false">图形<span class="n">2</span></button>
-      <button class="chip" type="button" data-filter="sim" aria-pressed="false">仿真<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="tools" aria-pressed="false">工具<span class="n">6</span></button>
+      <button class="chip" type="button" data-filter="math" aria-pressed="false">数学<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="graphics" aria-pressed="false">图形<span class="n">2</span></button>
+      <button class="chip" type="button" data-filter="sim" aria-pressed="false">仿真<span class="n">2</span></button>
       <button class="chip" type="button" data-filter="game" aria-pressed="false">游戏<span class="n">1</span></button>
     </nav>
     <p class="count" id="count">13 / 13</p>
@@ -332,74 +334,9 @@ var _hmt = _hmt || [];
 
   <section class="grid" id="grid" aria-live="polite">
 
-    <article class="card" data-cat="math">
-      <div class="card-top"><span class="no">01</span><p class="cat">数学</p></div>
-      <h2>泰勒逼近</h2>
-      <p class="en">Taylor Lab</p>
-      <p class="desc">六个基本展开、任意展开点与 0—80 阶，误差面板与收敛半径同步标出。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/taylor-lab/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/taylor-lab" aria-label="泰勒逼近 源代码">源码</a>
-      </div>
-    </article>
-
-    <article class="card" data-cat="math">
-      <div class="card-top"><span class="no">02</span><p class="cat">数学</p></div>
-      <h2>高等数学必背手册</h2>
-      <p class="en">Calculus Cheatsheet</p>
-      <p class="desc">六章 47 张卡片、347 条公式，可搜索、可自测、可按 A4 双栏打印。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/calculus-cheatsheet/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/calculus-cheatsheet" aria-label="高等数学必背手册 源代码">源码</a>
-      </div>
-    </article>
-
-    <article class="card" data-cat="graph">
-      <div class="card-top"><span class="no">03</span><p class="cat">图形</p></div>
-      <h2>元球液体</h2>
-      <p class="en">Metaball Liquid</p>
-      <p class="desc">可拖动的 WebGL 元球液体：浓度场叠加，再用一条阈值线切出边缘。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/metaball-liquid/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/metaball-liquid" aria-label="元球液体 源代码">源码</a>
-      </div>
-    </article>
-
-    <article class="card" data-cat="graph">
-      <div class="card-top"><span class="no">04</span><p class="cat">图形</p></div>
-      <h2>截面实验室</h2>
-      <p class="en">Section Lab</p>
-      <p class="desc">用平面切立体，实时给出截面真形与截交线类型，可导出三视图。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/section-lab/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/section-lab" aria-label="截面实验室 源代码">源码</a>
-      </div>
-    </article>
-
-    <article class="card" data-cat="sim">
-      <div class="card-top"><span class="no">05</span><p class="cat">仿真</p></div>
-      <h2>Verlet 沙盒</h2>
-      <p class="en">Verlet Sandbox</p>
-      <p class="desc">位置级约束求解的粒子沙盒：四种模式、五种鼠标工具。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/verlet-sandbox/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/verlet-sandbox" aria-label="Verlet 沙盒 源代码">源码</a>
-      </div>
-    </article>
-
-    <article class="card" data-cat="sim">
-      <div class="card-top"><span class="no">06</span><p class="cat">仿真</p></div>
-      <h2>物理实验场</h2>
-      <p class="en">Physics Playground</p>
-      <p class="desc">12 个可交互物理场景：沙盒、弹弓、牛顿摆、软绳、多米诺与慢动作。</p>
-      <div class="links">
-        <a class="btn primary" href="https://wtsswt.github.io/physics-playground/">打开页面<span class="arw">↗</span></a>
-        <a class="btn ghost" href="https://github.com/wtsswt/physics-playground" aria-label="物理实验场 源代码">源码</a>
-      </div>
-    </article>
-
+    <!-- 工具 ------------------------------------------------ -->
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">07</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">01</span><p class="cat">工具</p></div>
       <h2>CAU 生存指南</h2>
       <p class="en">CAU Survival Guide</p>
       <p class="desc">常用入口、23 个学院与通知栏目、校历、选课、就医与开放时间。</p>
@@ -410,7 +347,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">08</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">02</span><p class="cat">工具</p></div>
       <h2>农大后勤速查</h2>
       <p class="en">CAU Logistics Lookup</p>
       <p class="desc">只讲后勤：拖一条 0–24 时滑轨挑时间，看两校区食堂、浴室、教室、班车哪儿开着、几点开；附官方平面图。</p>
@@ -421,7 +358,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">09</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">03</span><p class="cat">工具</p></div>
       <h2>体测成绩计算器</h2>
       <p class="en">PE Score Calculator</p>
       <p class="desc">国家体质标准与北京中考两套评分表，录入单项成绩即得总分与等级。</p>
@@ -432,7 +369,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">10</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">04</span><p class="cat">工具</p></div>
       <h2>身体运动功能课程成绩计算器</h2>
       <p class="en">CAU PE Course Calculator</p>
       <p class="desc">仅限中国农大《身体运动功能》课（2026—2027 秋），五部分算分与不及格红线提示。</p>
@@ -443,7 +380,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">11</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">05</span><p class="cat">工具</p></div>
       <h2>座位轮换脚本</h2>
       <p class="en">Seats Rotation 50 / 51</p>
       <p class="desc">两套教室布局的 Excel 座位轮换脚本，一次生成 100 轮。</p>
@@ -453,7 +390,7 @@ var _hmt = _hmt || [];
     </article>
 
     <article class="card" data-cat="tools">
-      <div class="card-top"><span class="no">12</span><p class="cat">工具</p></div>
+      <div class="card-top"><span class="no">06</span><p class="cat">工具</p></div>
       <h2>极简时钟</h2>
       <p class="en">Minimal Clock</p>
       <p class="desc">只显示小时与分钟的大字时钟，打开即用，无按钮无干扰。</p>
@@ -463,6 +400,76 @@ var _hmt = _hmt || [];
       </div>
     </article>
 
+    <!-- 数学 ------------------------------------------------ -->
+    <article class="card" data-cat="math">
+      <div class="card-top"><span class="no">07</span><p class="cat">数学</p></div>
+      <h2>泰勒逼近</h2>
+      <p class="en">Taylor Lab</p>
+      <p class="desc">六个基本展开、任意展开点与 0—80 阶，误差面板与收敛半径同步标出。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/taylor-lab/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/taylor-lab" aria-label="泰勒逼近 源代码">源码</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="math">
+      <div class="card-top"><span class="no">08</span><p class="cat">数学</p></div>
+      <h2>高等数学必背手册</h2>
+      <p class="en">Calculus Cheatsheet</p>
+      <p class="desc">六章 47 张卡片、347 条公式，可搜索、可自测、可按 A4 双栏打印。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/calculus-cheatsheet/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/calculus-cheatsheet" aria-label="高等数学必背手册 源代码">源码</a>
+      </div>
+    </article>
+
+    <!-- 图形 ------------------------------------------------ -->
+    <article class="card" data-cat="graphics">
+      <div class="card-top"><span class="no">09</span><p class="cat">图形</p></div>
+      <h2>元球液体</h2>
+      <p class="en">Metaball Liquid</p>
+      <p class="desc">可拖动的 WebGL 元球液体：浓度场叠加，再用一条阈值线切出边缘。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/metaball-liquid/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/metaball-liquid" aria-label="元球液体 源代码">源码</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="graphics">
+      <div class="card-top"><span class="no">10</span><p class="cat">图形</p></div>
+      <h2>截面实验室</h2>
+      <p class="en">Section Lab</p>
+      <p class="desc">用平面切立体，实时给出截面真形与截交线类型，可导出三视图。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/section-lab/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/section-lab" aria-label="截面实验室 源代码">源码</a>
+      </div>
+    </article>
+
+    <!-- 仿真 ------------------------------------------------ -->
+    <article class="card" data-cat="sim">
+      <div class="card-top"><span class="no">11</span><p class="cat">仿真</p></div>
+      <h2>Verlet 沙盒</h2>
+      <p class="en">Verlet Sandbox</p>
+      <p class="desc">位置级约束求解的粒子沙盒：四种模式、五种鼠标工具。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/verlet-sandbox/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/verlet-sandbox" aria-label="Verlet 沙盒 源代码">源码</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="sim">
+      <div class="card-top"><span class="no">12</span><p class="cat">仿真</p></div>
+      <h2>物理实验场</h2>
+      <p class="en">Physics Playground</p>
+      <p class="desc">12 个可交互物理场景：沙盒、弹弓、牛顿摆、软绳、多米诺与慢动作。</p>
+      <div class="links">
+        <a class="btn primary" href="https://wtsswt.github.io/physics-playground/">打开页面<span class="arw">↗</span></a>
+        <a class="btn ghost" href="https://github.com/wtsswt/physics-playground" aria-label="物理实验场 源代码">源码</a>
+      </div>
+    </article>
+
+    <!-- 游戏 ------------------------------------------------ -->
     <article class="card" data-cat="game">
       <div class="card-top"><span class="no">13</span><p class="cat">游戏</p></div>
       <h2>螺旋坠落</h2>
