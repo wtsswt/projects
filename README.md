@@ -77,3 +77,9 @@ python3 -m http.server 8000
 
 
 发布前运行 `python3 check.py` 对照卡片编号、链接和分类数量。
+
+## 访问统计和本地检查
+
+联网时加载百度统计，用来了解索引访问情况。断网或拦截脚本时，已保存的索引仍能搜索和筛选。打开远端项目需要网络。搜索条件随浏览历史恢复，和访问统计分开。
+
+另可用 Python 3、Playwright 和 Chromium 运行 `python3 check_interactions.py`。将 helix-jump、taylor-lab、physics-playground、verlet-sandbox 放在与本仓库同级的目录。检查固定种子穿层、80 阶展开与奇点提示、双摆暂停和布料转屏。日常目录检查仍单独运行 `python3 check.py`。
