@@ -3,8 +3,9 @@ from collections import Counter
 from pathlib import Path
 import re
 
-page = Path("index.html").read_text()
-readme = Path("README.md").read_text()
+ROOT = Path(__file__).resolve().parent
+page = (ROOT / "index.html").read_text(encoding="utf-8")
+readme = (ROOT / "README.md").read_text(encoding="utf-8")
 cards = re.findall(r'<article class="card" data-cat="(\w+)">(.*?)</article>', page, re.S)
 counts = Counter()
 repos = []

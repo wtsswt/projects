@@ -563,79 +563,82 @@ var _hmt = _hmt || [];
 
 <script>
 (function () {
-  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var out = document.getElementById('count');
+  const chips = Array.from(document.querySelectorAll('.chip'));
+  const cards = Array.from(document.querySelectorAll('.card'));
+  const out = document.getElementById('count');
 
   // 数量由卡片自动统计，新增项目无需手动改筛选按钮
-  var tally = { all: cards.length };
+  const tally = { all: cards.length };
   cards.forEach(function (card) {
-    var k = card.dataset.cat;
+    const k = card.dataset.cat;
     tally[k] = (tally[k] || 0) + 1;
   });
   chips.forEach(function (chip) {
-    var n = chip.querySelector('.n');
-    var v = tally[chip.dataset.filter];
+    const n = chip.querySelector('.n');
+    const v = tally[chip.dataset.filter];
     if (n && typeof v === 'number') n.textContent = v;
   });
-  var totalEl = document.getElementById('total');
+  const totalEl = document.getElementById('total');
   if (totalEl) totalEl.textContent = cards.length;
-  var catsEl = document.getElementById('cats');
+  const catsEl = document.getElementById('cats');
   if (catsEl) catsEl.textContent = Object.keys(tally).length - 1;
 
   const query = document.getElementById('query');
   const empty = document.getElementById('empty');
-  const normalize = value => value.normalize('NFKC').toLowerCase();
+  const normalize = (value) => value.normalize('NFKC').toLowerCase();
   const aliases = {
-    'pe-score-calculator':'体育 体测 中考 国标 肺活量',
-    'cau-freshman-pe-score-calculator':'体育 体测 农大 大一 期末',
-    'calculus-cheatsheet':'高数 微积分 高等数学 公式表',
-    'taylor-lab':'高数 展开式 级数',
-    'cau-guide':'校园 校车 食堂 课表',
-    'cau-logistics-lookup':'校车 吃饭 洗澡 校园',
-    'minimal-clock':'时间 时钟',
-    'helix-jump':'跳球 坠落 小游戏',
-    'seats-rotation-50-51':'换座 排座 座位表'
+    'pe-score-calculator': '体育 体测 中考 国标 肺活量',
+    'cau-freshman-pe-score-calculator': '体育 体测 农大 大一 期末',
+    'calculus-cheatsheet': '高数 微积分 高等数学 公式表',
+    'taylor-lab': '高数 展开式 级数',
+    'cau-guide': '校园 校车 食堂 课表',
+    'cau-logistics-lookup': '校车 吃饭 洗澡 校园',
+    'minimal-clock': '时间 时钟',
+    'helix-jump': '跳球 坠落 小游戏',
+    'seats-rotation-50-51': '换座 排座 座位表',
   };
-  const entries = cards.map(card => {
+  const entries = cards.map((card) => {
     const title = card.querySelector('h2').textContent;
     const link = card.querySelector('.primary');
-    link.setAttribute('aria-label', link.textContent.replace('↗','') + ' · ' + title);
+    link.setAttribute('aria-label', link.textContent.replace('↗', '') + ' · ' + title);
     const slug = new URL(link.href).pathname.split('/').filter(Boolean).pop();
-    return normalize([slug,aliases[slug]||''].join(' ')+' '+[...card.querySelectorAll('.no,.cat,h2,.en,.desc')].map(el => el.textContent).join(' '));
+    const fields = Array.from(card.querySelectorAll('.no,.cat,h2,.en,.desc'), (el) => el.textContent);
+    return normalize([slug, aliases[slug] || '', ...fields].join(' '));
   });
   function apply() {
     const f = document.querySelector('.chip[aria-pressed="true"]').dataset.filter;
     const words = normalize(query.value.trim()).split(/\s+/);
-    var shown = 0;
+    let shown = 0;
     cards.forEach(function (card, i) {
-      var on = (f === 'all' || card.dataset.cat === f) && words.every(word => entries[i].includes(word));
+      const on = (f === 'all' || card.dataset.cat === f) && words.every((word) => entries[i].includes(word));
       card.hidden = !on;
       if (on) shown++;
     });
     empty.hidden = shown > 0;
     try {
-      history.replaceState({category:f, query:query.value}, '');
+      history.replaceState({ category: f, query: query.value }, '');
     } catch {}
     if (out) out.textContent = shown + ' / ' + cards.length;
   }
 
-  chips.forEach(function (chip) {
-    chip.addEventListener('click', function () {
-      chips.forEach(function (c) {
-        c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-      });
-      apply();
-    });
-  });
+  function selectCategory(selected) {
+    for (const chip of chips) {
+      chip.setAttribute('aria-pressed', String(chip === selected));
+    }
+    apply();
+  }
+
+  for (const chip of chips) {
+    chip.addEventListener('click', () => selectCategory(chip));
+  }
 
   query.addEventListener('input', apply);
   document.getElementById('reset').onclick = () => {
     query.value = '';
-    chips[0].click();
+    selectCategory(chips[0]);
     query.focus();
   };
-  document.addEventListener('keydown', e => {
+  document.addEventListener('keydown', (e) => {
     if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.key === '/' && e.target !== query) {
       e.preventDefault();
@@ -643,12 +646,8 @@ var _hmt = _hmt || [];
     }
   });
   const saved = history.state;
-  if(saved && typeof saved.query==="string"){
-    query.value = saved.query;
-    const selected = chips.find(chip=>chip.dataset.filter===saved.category);
-    if(selected) selected.click();
-  }
-  apply();
+  if (typeof saved?.query === 'string') query.value = saved.query;
+  selectCategory(chips.find((chip) => chip.dataset.filter === saved?.category) ?? chips[0]);
 })();
 </script>
 </body>
