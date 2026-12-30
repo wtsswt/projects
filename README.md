@@ -34,19 +34,20 @@
 | 05 | [seats-rotation-50-51](https://github.com/wtsswt/seats-rotation-50-51) | 工具 | —（Python 脚本） |
 | 06 | [minimal-clock](https://github.com/wtsswt/minimal-clock) | 工具 | [打开](https://wtsswt.github.io/minimal-clock/) |
 | 07 | [digital-shop](https://github.com/wtsswt/digital-shop) | 工具 | [打开](https://wtsswt.github.io/digital-shop/) |
-| 08 | [taylor-lab](https://github.com/wtsswt/taylor-lab) | 数学 | [打开](https://wtsswt.github.io/taylor-lab/) |
-| 09 | [calculus-cheatsheet](https://github.com/wtsswt/calculus-cheatsheet) | 数学 | [打开](https://wtsswt.github.io/calculus-cheatsheet/) |
-| 10 | [metaball-liquid](https://github.com/wtsswt/metaball-liquid) | 图形 | [打开](https://wtsswt.github.io/metaball-liquid/) |
-| 11 | [section-lab](https://github.com/wtsswt/section-lab) | 图形 | [打开](https://wtsswt.github.io/section-lab/) |
-| 12 | [verlet-sandbox](https://github.com/wtsswt/verlet-sandbox) | 仿真 | [打开](https://wtsswt.github.io/verlet-sandbox/) |
-| 13 | [physics-playground](https://github.com/wtsswt/physics-playground) | 仿真 | [打开](https://wtsswt.github.io/physics-playground/) |
-| 14 | [helix-jump](https://github.com/wtsswt/helix-jump) | 游戏 | [打开](https://wtsswt.github.io/helix-jump/) |
+| 08 | [ip-check](https://github.com/wtsswt/ip-check) | 工具 | [打开](https://wtsswt.github.io/ip-check/) |
+| 09 | [taylor-lab](https://github.com/wtsswt/taylor-lab) | 数学 | [打开](https://wtsswt.github.io/taylor-lab/) |
+| 10 | [calculus-cheatsheet](https://github.com/wtsswt/calculus-cheatsheet) | 数学 | [打开](https://wtsswt.github.io/calculus-cheatsheet/) |
+| 11 | [metaball-liquid](https://github.com/wtsswt/metaball-liquid) | 图形 | [打开](https://wtsswt.github.io/metaball-liquid/) |
+| 12 | [section-lab](https://github.com/wtsswt/section-lab) | 图形 | [打开](https://wtsswt.github.io/section-lab/) |
+| 13 | [verlet-sandbox](https://github.com/wtsswt/verlet-sandbox) | 仿真 | [打开](https://wtsswt.github.io/verlet-sandbox/) |
+| 14 | [physics-playground](https://github.com/wtsswt/physics-playground) | 仿真 | [打开](https://wtsswt.github.io/physics-playground/) |
+| 15 | [helix-jump](https://github.com/wtsswt/helix-jump) | 游戏 | [打开](https://wtsswt.github.io/helix-jump/) |
 
 ## 维护
 
 新增项目时，在 `index.html` 的 `.grid` 里按类别插入一个 `<article class="card">`，并同步更新上表。
 
-- **编号**：全站连续编号（01—14），筛选后留空号是正常的。
+- **编号**：全站连续编号（01—15），筛选后留空号是正常的。
 - **插入位置**：同类相邻，跨类按上表顺序，工具类永远在最前。
 - **`data-cat`**：必须与筛选按钮的 `data-filter` 一致，否则计数与筛选都会漏掉。
 
